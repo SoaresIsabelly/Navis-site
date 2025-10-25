@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NAVIS - Mapa e Localização</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" 
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" 
+          crossorigin=""/>
+
+    <style>
+        
+        html, body, #mapa {
+            height: 100%; 
+            width: 100%;
+            margin: 0;
+            padding: 0;
+           
+            position: absolute; 
+        }
+        
+        .search-container {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000; /* Garante que fique acima do mapa */
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: white;
+        }
+        .search-container input {
+            width: 100%;
+            padding: 12px 15px;
+            border: none;
+            font-size: 1em;
+            outline: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="mapa"></div>
+
+    <div class="search-container">
+        <input type="text" id="address-search" placeholder="Buscar endereço, ponto de interesse...">
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" 
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" 
+            crossorigin=""></script>
+
+    <script src="mapa.js"></script>
+
+</body>
+</html>

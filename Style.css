@@ -1,0 +1,280 @@
+/* ==============================================
+   ESTILOS GERAIS E CONTAINER
+   ============================================== */
+:root {
+    --primary-color: #1435ff; /* Azul forte dos botões */
+    --primary-dark: #001047;  /* Azul mais escuro do fundo da aba */
+    --text-dark: #333;
+    --text-light: #fff;
+    --border-color: #ccc;
+    --bg-modal: #fff;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f4f4f4; /* Fundo da tela do navegador */
+}
+
+.main-container {
+    width: 100%;
+    max-width: 400px; /* Largura típica de celular/modal */
+    height: 90vh; 
+    background-color: #383838; /* O fundo cinza escuro do "celular" nas suas capturas */
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; /* Centraliza o conteúdo (login ou modal) */
+}
+
+/* ==============================================
+   ESTILOS DE BOTÕES REUTILIZÁVEIS
+   ============================================== */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+/* Botão Azul (Sim, Login) */
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+}
+.btn-primary:hover {
+    background-color: #0022cc;
+}
+
+/* Botão Cinza Claro (Não) */
+.btn-secondary {
+    background-color: #e0e0e0;
+    color: var(--text-dark);
+}
+.btn-secondary:hover {
+    background-color: #ccc;
+}
+
+.btn-full {
+    width: 100%;
+    padding: 15px 20px;
+    margin-top: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* ==============================================
+   1. ESTILOS DO MODAL (Pop-up)
+   ============================================== */
+.modal-backdrop {
+    /* Faz o modal cobrir o container e centralizar o conteúdo */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.2); /* Fundo transparente levemente escuro */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    /* Para esconder o modal inicialmente, use: display: none; */
+}
+
+.modal-content {
+    background-color: var(--bg-modal);
+    border-radius: 12px;
+    padding: 25px;
+    width: 80%;
+    max-width: 350px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    text-align: left;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.modal-header h2 {
+    font-size: 1.5em;
+    font-weight: 700;
+    margin: 0;
+}
+
+.close-btn {
+    font-size: 1.8em;
+    cursor: pointer;
+    color: #666;
+}
+
+.modal-body p {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end; /* Alinha botões à direita */
+    gap: 10px;
+}
+
+
+
+   
+
+.login-container {
+    width: 90%;
+    padding: 20px 0;
+}
+
+/* Estilo do Logo Navis (usando gradiente aproximado) */
+.logo {
+    font-size: 3em;
+    font-weight: 900;
+    margin-bottom: 40px;
+    text-align: center;
+    /* Efeito de gradiente de cor azul/ciano/roxo */
+    background: linear-gradient(90deg, #1435ff 0%, #00f6ff 50%, #8c00ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Botões de Abas Login/Registrar */
+.tab-buttons {
+    display: flex;
+    background-color: var(--primary-dark);
+    border-radius: 30px;
+    overflow: hidden;
+    margin-bottom: 40px;
+    padding: 4px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.tab-btn {
+    flex-grow: 1;
+    padding: 12px 0;
+    border: none;
+    background-color: transparent;
+    color: var(--text-light);
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+/* Aba Ativa (Fundo Azul) */
+.tab-btn.active {
+    background-color: var(--primary-color);
+    border-radius: 30px;
+}
+
+/* Campos do Formulário */
+label {
+    display: block;
+    color: var(--text-light);
+    margin-bottom: 5px;
+    font-size: 0.9em;
+}
+
+.input-container {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.input-field {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 30px;
+    background-color: var(--primary-dark);
+    color: var(--text-light);
+    box-sizing: border-box; /* Inclui padding na largura */
+    font-size: 1em;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.input-field:focus {
+    border-color: var(--primary-color);
+}
+
+.password-toggle {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: var(--text-light);
+}
+
+.forgot-password {
+    display: block;
+    text-align: right;
+    color: var(--text-light);
+    font-size: 0.9em;
+    text-decoration: none;
+    margin-bottom: 40px;
+    opacity: 0.8;
+}
+/* Adicionar ao seu style.css */
+.error-text {
+    color: #ff4d4d; /* Cor vermelha para erro */
+    background-color: #ffeaea; /* Fundo leve para destaque */
+    border: 1px solid #ff4d4d;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+
+
+.search-container {
+    /* Posicionamento no topo e centralizado na tela */
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%); /* Centraliza perfeitamente */
+    z-index: 1000; /* Garante que fique acima do mapa */
+    
+    /* Tamanho e visual */
+    width: 90%;
+    max-width: 500px;
+    background-color: white;
+    border-radius: 10px; /* Cantos arredondados suaves */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2); /* Sombra elegante */
+    overflow: hidden;
+    
+    /* Transição suave para efeitos de foco */
+    transition: box-shadow 0.3s ease-in-out; 
+}
+
+/* Efeito de brilho ou destaque quando o usuário clica */
+.search-container:focus-within {
+    box-shadow: 0 6px 30px rgba(20, 53, 255, 0.3); /* Brilho azul (usando a cor primária do NAVIS) */
+}
+
+.search-input {
+    /* O campo de texto real */
+    width: 100%;
+    padding: 15px 20px;
+    border: none;
+    font-size: 1.1em;
+    outline: none; /* Remove a borda padrão ao focar */
+    color: #333;
+    
+}
+
+.search-input::placeholder {
+    color: #999;
+}
